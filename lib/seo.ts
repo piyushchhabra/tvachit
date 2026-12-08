@@ -16,13 +16,13 @@ export function getArticleJsonLd(post: BlogPost) {
         datePublished: post.datePublished,
         dateModified: post.dateModified,
         author: {
-          "@type": "Person",
+          "@type": "Physician",
+          "@id": `${siteConfig.url}/#dr-anisha-arora`,
           name: post.author,
+          url: `${siteConfig.url}${siteConfig.doctors.dermatologist.path}`,
           jobTitle: "Dermatologist",
           worksFor: {
-            "@type": "MedicalClinic",
-            name: siteConfig.name,
-            url: siteConfig.url,
+            "@id": `${siteConfig.url}/#clinic`,
           },
         },
         publisher: {

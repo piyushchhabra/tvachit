@@ -4,7 +4,7 @@ import { Inter } from "next/font/google";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { getClinicJsonLd, ogImage, siteConfig } from "@/lib/site";
+import { getClinicJsonLd, homeTitle, ogImage, siteConfig } from "@/lib/site";
 
 import "./globals.css";
 
@@ -15,12 +15,11 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default:
-      "Best Dermatologist in Vadodara | Tvachit Skin & Hair Clinic",
+    default: homeTitle,
     template: "%s | Tvachit Clinic",
   },
   description:
-    "Tvachit Clinic is a dermatologist for acne treatment, hair fall treatment, pigmentation, laser hair removal, and skin care. In-clinic and remote consultations with Dr. Anisha Sharma.",
+    "Tvachit Clinic is a dermatologist for acne treatment, hair fall treatment, pigmentation, laser hair removal, and skin care. In-clinic and remote consultations with Dr. Anisha Arora.",
   keywords: [
     "dermatologist in vadodara",
     "skin specialist vadodara",
@@ -45,9 +44,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Best Dermatologist in Vadodara | Tvachit Skin & Hair Clinic",
+    title: homeTitle,
     description:
-      "Acne, hair fall, pigmentation, and skin treatments. In-clinic and remote consultations with Dr. Anisha Sharma at Tvachit Clinic.",
+      "Acne, hair fall, pigmentation, and skin treatments. In-clinic and remote consultations with Dr. Anisha Arora at Tvachit Clinic.",
     url: siteConfig.url,
     siteName: "Tvachit Clinic",
     locale: "en_IN",
@@ -65,9 +64,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Best Dermatologist in Vadodara | Tvachit Skin & Hair Clinic",
+    title: homeTitle,
     description:
-      "Acne, hair fall, pigmentation, and skin treatments. In-clinic and remote consultations with Dr. Anisha Sharma.",
+      "Acne, hair fall, pigmentation, and skin treatments. In-clinic and remote consultations with Dr. Anisha Arora.",
     images: [
       {
         url: ogImage.url,

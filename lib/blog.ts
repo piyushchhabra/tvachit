@@ -29,7 +29,7 @@ export const blogPosts: BlogPost[] = [
     title: "Acne Treatment: How to Get Rid of Pimples Permanently",
     metaTitle: "Acne Treatment | How to Get Rid of Pimples Permanently",
     description:
-      "Learn what causes pimples, which acne treatments actually work, and when to see a dermatologist. Dr. Anisha Sharma offers in-clinic and remote consultations at Tvachit Clinic.",
+      "Learn what causes pimples, which acne treatments actually work, and when to see a dermatologist. Dr. Anisha Arora offers in-clinic and remote consultations at Tvachit Clinic.",
     keywords: [
       "acne treatment",
       "how to get rid of pimples",
@@ -46,7 +46,7 @@ export const blogPosts: BlogPost[] = [
     image: "/cmeel.png",
     imageAlt: "Dermatologist acne treatment for pimples and breakouts",
     primaryKeyword: "acne treatment",
-    author: "Dr. Anisha Sharma",
+    author: "Dr. Anisha Arora",
     content: [
       {
         type: "p",
@@ -54,7 +54,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "At Tvachit Clinic, Dr. Anisha Sharma treats mild breakouts, hormonal acne, and painful cystic acne with evidence-based care — in person or through a remote consultation. This guide explains why pimples form, which treatments actually work, and when it is time to see a skin specialist instead of self-medicating.",
+        text: "At Tvachit Clinic, Dr. Anisha Arora treats mild breakouts, hormonal acne, and painful cystic acne with evidence-based care — in person or through a remote consultation. This guide explains why pimples form, which treatments actually work, and when it is time to see a skin specialist instead of self-medicating.",
       },
       {
         type: "h2",
@@ -147,7 +147,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Dr. Anisha Sharma offers in-clinic visits at Tvachit Clinic and remote consultations for patients who cannot come in. Call +91 63527 17046 to start a personalised acne treatment plan rather than guessing with another cream.",
+        text: "Dr. Anisha Arora offers in-clinic visits at Tvachit Clinic and remote consultations for patients who cannot come in. Call +91 63527 17046 to start a personalised acne treatment plan rather than guessing with another cream.",
       },
     ],
     faqs: [
@@ -169,7 +169,7 @@ export const blogPosts: BlogPost[] = [
       {
         question: "Can I start acne treatment with a remote consultation?",
         answer:
-          "Yes. Dr. Anisha Sharma offers remote consultations to assess your acne, prescribe a routine, and decide if you need an in-clinic procedure. Call +91 63527 17046 to book.",
+          "Yes. Dr. Anisha Arora offers remote consultations to assess your acne, prescribe a routine, and decide if you need an in-clinic procedure. Call +91 63527 17046 to book.",
       },
     ],
   },
@@ -196,7 +196,7 @@ export const blogPosts: BlogPost[] = [
     image: "/hair.png",
     imageAlt: "Hair fall treatment and hair loss care at Tvachit Clinic",
     primaryKeyword: "hair fall treatment",
-    author: "Dr. Anisha Sharma",
+    author: "Dr. Anisha Arora",
     content: [
       {
         type: "p",
@@ -204,7 +204,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "If you are looking for hair fall treatment, the first step is finding out why the hair is falling. Pattern hair loss, telogen effluvium, thyroid disease, iron deficiency, PCOS, and scalp conditions each need a different plan. Dr. Anisha Sharma evaluates the scalp and hair — in clinic or remotely — before recommending medicines or procedures.",
+        text: "If you are looking for hair fall treatment, the first step is finding out why the hair is falling. Pattern hair loss, telogen effluvium, thyroid disease, iron deficiency, PCOS, and scalp conditions each need a different plan. Dr. Anisha Arora evaluates the scalp and hair — in clinic or remotely — before recommending medicines or procedures.",
       },
       {
         type: "h2",
@@ -285,7 +285,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Dr. Anisha Sharma offers hair fall treatment at Tvachit Clinic and remote consultations if you cannot visit in person. Call +91 63527 17046 to book a scalp assessment and a plan based on the cause of your hair loss, not a one-size oil.",
+        text: "Dr. Anisha Arora offers hair fall treatment at Tvachit Clinic and remote consultations if you cannot visit in person. Call +91 63527 17046 to book a scalp assessment and a plan based on the cause of your hair loss, not a one-size oil.",
       },
     ],
     faqs: [
@@ -307,7 +307,7 @@ export const blogPosts: BlogPost[] = [
       {
         question: "Can hair fall be assessed in a remote consultation?",
         answer:
-          "Yes. Dr. Anisha Sharma can review history, photos, and recent reports remotely, start medical treatment when appropriate, and advise if you need an in-clinic procedure such as PRP. Call +91 63527 17046 to book.",
+          "Yes. Dr. Anisha Arora can review history, photos, and recent reports remotely, start medical treatment when appropriate, and advise if you need an in-clinic procedure such as PRP. Call +91 63527 17046 to book.",
       },
     ],
   },
@@ -333,7 +333,7 @@ export const blogPosts: BlogPost[] = [
     image: "/aging.png",
     imageAlt: "Pigmentation and dark spot treatment on the face",
     primaryKeyword: "pigmentation treatment",
-    author: "Dr. Anisha Sharma",
+    author: "Dr. Anisha Arora",
     content: [
       {
         type: "p",
@@ -341,7 +341,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "“How to remove dark spots on face” has a real answer: identify the type of pigmentation, protect the skin from the sun, and use prescription-strength treatment a dermatologist chooses for your skin. At Tvachit Clinic, pigmentation care is medical, not a bleaching facial — and Dr. Anisha Sharma also sees patients remotely.",
+        text: "“How to remove dark spots on face” has a real answer: identify the type of pigmentation, protect the skin from the sun, and use prescription-strength treatment a dermatologist chooses for your skin. At Tvachit Clinic, pigmentation care is medical, not a bleaching facial — and Dr. Anisha Arora also sees patients remotely.",
       },
       {
         type: "h2",
@@ -415,7 +415,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Tvachit Clinic offers pigmentation treatment, medi-facials, and anti-aging care under Dr. Anisha Sharma, with remote consultations for patients who cannot visit in person. Call +91 63527 17046 for an assessment of your dark spots and a plan that is safe for Indian skin.",
+        text: "Tvachit Clinic offers pigmentation treatment, medi-facials, and anti-aging care under Dr. Anisha Arora, with remote consultations for patients who cannot visit in person. Call +91 63527 17046 for an assessment of your dark spots and a plan that is safe for Indian skin.",
       },
     ],
     faqs: [
@@ -437,7 +437,7 @@ export const blogPosts: BlogPost[] = [
       {
         question: "Can pigmentation be treated through a remote consultation?",
         answer:
-          "Yes. Dr. Anisha Sharma can review photos, identify likely pigment type, and start medical therapy remotely. Peels and procedures still need an in-clinic visit. Call +91 63527 17046 to book.",
+          "Yes. Dr. Anisha Arora can review photos, identify likely pigment type, and start medical therapy remotely. Peels and procedures still need an in-clinic visit. Call +91 63527 17046 to book.",
       },
     ],
   },

@@ -23,6 +23,11 @@ const nextConfig = {
         destination: "/blog/pigmentation-treatment",
         permanent: true,
       },
+      {
+        source: "/DrAnishaAroraSkinMagazine.pdf",
+        destination: "/doctors/dr-anisha-arora",
+        permanent: true,
+      },
     ]
   },
 }
