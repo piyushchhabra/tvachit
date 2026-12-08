@@ -45,14 +45,12 @@ export default function Home() {
             <div className="flex flex-col justify-center space-y-4">
               <div className="space-y-2">
                 <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-                  Dr. Anisha Arora - Dermatologist at{" "}
-                  <span className="text-teal-600">Tvachit</span> Skin &
-                  Neurology Clinic, Vadodara
+                  Expert Neurology and Skin Care at{" "}
+                  <span className="text-teal-600">Tvachit</span>
                 </h1>
                 <p className="max-w-[600px] text-muted-foreground md:text-xl">
-                  Skin care with Dr. Anisha Arora, and neurology with Dr.
-                  Pankaj Sharma. In-clinic visits in Vadodara, plus remote
-                  dermatology consultations.
+                  Specialized skin treatments with personalized care — in clinic
+                  or through a remote consultation with Dr. Anisha Arora.
                 </p>
               </div>
               <div className="flex flex-col gap-2 min-[400px]:flex-row">
