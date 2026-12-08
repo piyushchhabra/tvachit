@@ -49,9 +49,10 @@ export const siteConfig = {
   hoursDisplay: "Monday to Saturday: 10:30 AM – 1:00 PM | 5:00 PM – 8:00 PM",
   doctors: {
     dermatologist: {
-      name: "Dr. Anisha Sharma",
+      name: "Dr. Anisha Arora",
       role: "Dermatologist & Cosmetologist",
       image: "/anisha-doc.png",
+      path: "/doctors/dr-anisha-arora",
     },
     neurologist: {
       name: "Dr. Pankaj Sharma",
@@ -60,6 +61,10 @@ export const siteConfig = {
     },
   },
 } as const;
+
+/** Root document title. Trimmed under ~65 characters from the longer clinic wording. */
+export const homeTitle =
+  "Dr. Anisha Arora | Dermatologist at Tvachit Clinic, Vadodara";
 
 export const ogImage = {
   url: `${siteConfig.url}/og-image.jpg`,
@@ -80,9 +85,9 @@ export const navLinks = [
 
 export const clinicFaqs = [
   {
-    question: "Does Dr. Anisha Sharma offer remote consultations?",
+    question: "Does Dr. Anisha Arora offer remote consultations?",
     answer:
-      "Yes. Dr. Anisha Sharma provides remote dermatology consultations in addition to in-clinic visits. Call +91 63527 17046 to book a video or phone consultation for acne, hair fall, pigmentation, and other skin concerns.",
+      "Yes. Dr. Anisha Arora provides remote dermatology consultations in addition to in-clinic visits. Call +91 63527 17046 to book a video or phone consultation for acne, hair fall, pigmentation, and other skin concerns.",
   },
   {
     question: "What skin and hair treatments are available at Tvachit Clinic?",
@@ -92,7 +97,7 @@ export const clinicFaqs = [
   {
     question: "How do I book an appointment?",
     answer:
-      "Call +91 63527 17046, visit Tvachit Clinic at Anand Baug Society, Tarsali, or message the clinic on Instagram @tvachit_clinic. You can book an in-person visit or a remote consultation with Dr. Anisha Sharma.",
+      "Call +91 63527 17046, visit Tvachit Clinic at Anand Baug Society, Tarsali, or message the clinic on Instagram @tvachit_clinic. You can book an in-person visit or a remote consultation with Dr. Anisha Arora.",
   },
   {
     question: "What are Tvachit Clinic timings?",
@@ -101,8 +106,92 @@ export const clinicFaqs = [
   },
 ];
 
+export type Treatment = {
+  title: string;
+  description: string;
+  image: string;
+  href?: string;
+};
+
+export const treatments: Treatment[] = [
+  {
+    title: "Acne Treatment",
+    description:
+      "Medical acne treatment for pimples, cystic acne, and acne marks — not a one-size face wash.",
+    image: "/cmeel.png",
+    href: "/blog/acne-treatment",
+  },
+  {
+    title: "Anti-Aging Therapy",
+    description:
+      "Rejuvenate dull, ageing skin with dermatologist-led anti-aging treatments and medi-facials.",
+    image: "/aging.png",
+  },
+  {
+    title: "Hair Treatments & Laser Hair Removal",
+    description:
+      "Hair fall treatment for thinning and shedding, plus laser hair removal for unwanted hair.",
+    image: "/hair.png",
+    href: "/blog/hair-fall-treatment",
+  },
+  {
+    title: "Mole / Skin Tag Removal",
+    description:
+      "Safe mole and skin tag removal using clinic procedures after a dermatologist examination.",
+    image: "/mole.png",
+  },
+  {
+    title: "Medi-Facials & Pigmentation Care",
+    description:
+      "Hydrafacials and pigmentation treatment to fade dark spots, tanning, and uneven tone.",
+    image: "/1.webp",
+    href: "/blog/pigmentation-treatment",
+  },
+  {
+    title: "Earlobe Repair & Ear Piercing",
+    description:
+      "Restore split or stretched earlobes and get medical ear piercing in a sterile clinic setting.",
+    image: "/earlobe.png",
+  },
+];
+
+export function getDermatologistNode() {
+  const clinicId = `${siteConfig.url}/#clinic`;
+
+  return {
+    "@type": "Physician" as const,
+    "@id": `${siteConfig.url}/#dr-anisha-arora`,
+    name: siteConfig.doctors.dermatologist.name,
+    alternateName: ["Dr. Anisha Arora Sharma", "Dr. Anisha Sharma"],
+    url: `${siteConfig.url}${siteConfig.doctors.dermatologist.path}`,
+    image: `${siteConfig.url}${siteConfig.doctors.dermatologist.image}`,
+    jobTitle: siteConfig.doctors.dermatologist.role,
+    description:
+      "Dermatologist and cosmetologist at Tvachit Clinic in Tarsali, Vadodara. Treats acne, hair fall, pigmentation, laser hair removal, and other skin concerns in clinic or by remote consultation.",
+    medicalSpecialty: "Dermatology",
+    telephone: siteConfig.phoneTel,
+    worksFor: { "@id": clinicId },
+    address: {
+      "@type": "PostalAddress" as const,
+      streetAddress: `${siteConfig.address.street}, ${siteConfig.address.locality}`,
+      addressLocality: siteConfig.address.city,
+      addressRegion: siteConfig.address.region,
+      postalCode: siteConfig.address.postalCode,
+      addressCountry: siteConfig.address.country,
+    },
+  };
+}
+
+export function getDermatologistJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    ...getDermatologistNode(),
+  };
+}
+
 export function getClinicJsonLd() {
   const clinicId = `${siteConfig.url}/#clinic`;
+  const dermatologist = getDermatologistNode();
 
   return {
     "@context": "https://schema.org",
@@ -154,14 +243,7 @@ export function getClinicJsonLd() {
         })),
         sameAs: [siteConfig.instagram],
         employee: [
-          {
-            "@type": "Physician",
-            name: siteConfig.doctors.dermatologist.name,
-            jobTitle: siteConfig.doctors.dermatologist.role,
-            image: `${siteConfig.url}${siteConfig.doctors.dermatologist.image}`,
-            medicalSpecialty: "Dermatology",
-            worksFor: { "@id": clinicId },
-          },
+          dermatologist,
           {
             "@type": "Physician",
             name: siteConfig.doctors.neurologist.name,
@@ -183,6 +265,7 @@ export function getClinicJsonLd() {
           },
         ],
       },
+      dermatologist,
     ],
   };
 }

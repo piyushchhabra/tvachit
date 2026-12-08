@@ -10,7 +10,7 @@ import { ogImage } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Skin Care Blog | Acne, Hair Fall & Pigmentation Guides",
   description:
-    "Dermatologist-written guides on acne treatment, hair fall treatment, and pigmentation care. In-clinic and remote consultations with Dr. Anisha Sharma at Tvachit Clinic.",
+    "Dermatologist-written guides on acne treatment, hair fall treatment, and pigmentation care. In-clinic and remote consultations with Dr. Anisha Arora at Tvachit Clinic.",
   alternates: {
     canonical: "/blog",
   },
