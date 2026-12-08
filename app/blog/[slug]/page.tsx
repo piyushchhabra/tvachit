@@ -112,8 +112,19 @@ export default async function BlogPostPage({ params }: PageProps) {
               {post.title}
             </h1>
             <p className="mt-4 text-muted-foreground">
-              By {post.author}, {siteConfig.doctors.dermatologist.role} ·
-              Updated {formatDate(post.dateModified)}
+              By{" "}
+              {post.author === siteConfig.doctors.dermatologist.name ? (
+                <Link
+                  href={siteConfig.doctors.dermatologist.profilePath}
+                  className="font-medium text-foreground underline-offset-2 hover:text-teal-600 hover:underline"
+                >
+                  {post.author}
+                </Link>
+              ) : (
+                post.author
+              )}
+              , {siteConfig.doctors.dermatologist.role} · Updated{" "}
+              {formatDate(post.dateModified)}
             </p>
           </div>
         </header>
@@ -161,7 +172,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
           <aside className="mt-10 rounded-lg border bg-teal-50 p-6">
             <h2 className="text-xl font-semibold">
-              Book a consultation with Dr. Anisha Sharma
+              Book a consultation with Dr. Anisha Arora
             </h2>
             <p className="mt-2 text-sm text-muted-foreground md:text-base">
               In-clinic visits at Tvachit Clinic, or a remote consultation if
@@ -175,14 +186,14 @@ export default async function BlogPostPage({ params }: PageProps) {
                 </a>
               </Button>
               <Button variant="outline" asChild>
-                <Link href="/#contact">Clinic details</Link>
+                <Link href="/contact">Clinic details</Link>
               </Button>
             </div>
           </aside>
 
           <p className="mt-8 text-sm text-muted-foreground">
             This article is educational and does not replace a consultation
-            with a dermatologist. Dr. Anisha Sharma offers in-clinic and remote
+            with a dermatologist. Dr. Anisha Arora offers in-clinic and remote
             consultations; treatment is prescribed after reviewing your skin or
             scalp.
           </p>

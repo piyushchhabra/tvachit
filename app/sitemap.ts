@@ -4,21 +4,38 @@ import { blogPosts } from "@/lib/blog";
 import { siteConfig } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const latestPost = blogPosts.reduce((latest, post) =>
-    post.dateModified > latest ? post.dateModified : latest
-  , blogPosts[0]?.dateModified ?? new Date().toISOString().slice(0, 10));
+  const updated = new Date();
 
   return [
     {
       url: siteConfig.url,
-      lastModified: new Date(latestPost),
+      lastModified: updated,
       changeFrequency: "weekly",
       priority: 1,
       images: [`${siteConfig.url}/og-image.jpg`],
     },
     {
+      url: `${siteConfig.url}${siteConfig.doctors.dermatologist.profilePath}`,
+      lastModified: updated,
+      changeFrequency: "monthly",
+      priority: 0.9,
+      images: [`${siteConfig.url}${siteConfig.doctors.dermatologist.image}`],
+    },
+    {
+      url: `${siteConfig.url}/about`,
+      lastModified: updated,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${siteConfig.url}/contact`,
+      lastModified: updated,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
       url: `${siteConfig.url}/blog`,
-      lastModified: new Date(latestPost),
+      lastModified: updated,
       changeFrequency: "weekly",
       priority: 0.8,
     },

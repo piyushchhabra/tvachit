@@ -49,9 +49,11 @@ export const siteConfig = {
   hoursDisplay: "Monday to Saturday: 10:30 AM – 1:00 PM | 5:00 PM – 8:00 PM",
   doctors: {
     dermatologist: {
-      name: "Dr. Anisha Sharma",
+      name: "Dr. Anisha Arora",
       role: "Dermatologist & Cosmetologist",
       image: "/anisha-doc.png",
+      profilePath: "/doctors/dr-anisha-arora",
+      bio: "A dedicated dermatologist committed to personalised skin and hair care. Dr. Arora treats acne, hair fall, pigmentation, anti-aging concerns, and skin rejuvenation — in clinic or through remote consultation.",
     },
     neurologist: {
       name: "Dr. Pankaj Sharma",
@@ -74,15 +76,15 @@ export const navLinks = [
   { href: "/#treatments", label: "Treatments" },
   { href: "/#doctors", label: "Doctors" },
   { href: "/blog", label: "Blog" },
-  { href: "/#about", label: "About" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ] as const;
 
 export const clinicFaqs = [
   {
-    question: "Does Dr. Anisha Sharma offer remote consultations?",
+    question: "Does Dr. Anisha Arora offer remote consultations?",
     answer:
-      "Yes. Dr. Anisha Sharma provides remote dermatology consultations in addition to in-clinic visits. Call +91 63527 17046 to book a video or phone consultation for acne, hair fall, pigmentation, and other skin concerns.",
+      "Yes. Dr. Anisha Arora provides remote dermatology consultations in addition to in-clinic visits. Call +91 63527 17046 to book a video or phone consultation for acne, hair fall, pigmentation, and other skin concerns.",
   },
   {
     question: "What skin and hair treatments are available at Tvachit Clinic?",
@@ -92,7 +94,7 @@ export const clinicFaqs = [
   {
     question: "How do I book an appointment?",
     answer:
-      "Call +91 63527 17046, visit Tvachit Clinic at Anand Baug Society, Tarsali, or message the clinic on Instagram @tvachit_clinic. You can book an in-person visit or a remote consultation with Dr. Anisha Sharma.",
+      "Call +91 63527 17046, visit Tvachit Clinic at Anand Baug Society, Tarsali, or message the clinic on Instagram @tvachit_clinic. You can book an in-person visit or a remote consultation with Dr. Anisha Arora.",
   },
   {
     question: "What are Tvachit Clinic timings?",
@@ -101,8 +103,87 @@ export const clinicFaqs = [
   },
 ];
 
+export const clinicTreatments: {
+  title: string;
+  description: string;
+  image: string;
+  href?: string;
+}[] = [
+  {
+    title: "Acne Treatment",
+    description:
+      "Medical acne treatment for pimples, cystic acne, and acne marks — not a one-size face wash.",
+    image: "/cmeel.png",
+    href: "/blog/acne-treatment",
+  },
+  {
+    title: "Anti-Aging Therapy",
+    description:
+      "Rejuvenate dull, ageing skin with dermatologist-led anti-aging treatments and medi-facials.",
+    image: "/aging.png",
+  },
+  {
+    title: "Hair Treatments & Laser Hair Removal",
+    description:
+      "Hair fall treatment for thinning and shedding, plus laser hair removal for unwanted hair.",
+    image: "/hair.png",
+    href: "/blog/hair-fall-treatment",
+  },
+  {
+    title: "Mole / Skin Tag Removal",
+    description:
+      "Safe mole and skin tag removal using clinic procedures after a dermatologist examination.",
+    image: "/mole.png",
+  },
+  {
+    title: "Medi-Facials & Pigmentation Care",
+    description:
+      "Hydrafacials and pigmentation treatment to fade dark spots, tanning, and uneven tone.",
+    image: "/1.webp",
+    href: "/blog/pigmentation-treatment",
+  },
+  {
+    title: "Earlobe Repair & Ear Piercing",
+    description:
+      "Restore split or stretched earlobes and get medical ear piercing in a sterile clinic setting.",
+    image: "/earlobe.png",
+  },
+];
+
+export const anishaPhysicianId = `${siteConfig.url}/#dr-anisha-arora`;
+
+export const anishaAlternateName = [
+  "Dr. Anisha Arora Sharma",
+  "Dr. Anisha Sharma",
+] as const;
+
+export function getAnishaPhysicianNode() {
+  const clinicId = `${siteConfig.url}/#clinic`;
+
+  return {
+    "@type": "Physician" as const,
+    "@id": anishaPhysicianId,
+    name: siteConfig.doctors.dermatologist.name,
+    alternateName: [...anishaAlternateName],
+    url: `${siteConfig.url}${siteConfig.doctors.dermatologist.profilePath}`,
+    image: `${siteConfig.url}${siteConfig.doctors.dermatologist.image}`,
+    jobTitle: siteConfig.doctors.dermatologist.role,
+    medicalSpecialty: ["Dermatology", "CosmeticDermatology"],
+    telephone: siteConfig.phoneTel,
+    worksFor: { "@id": clinicId },
+  };
+}
+
+export function getAnishaPhysicianJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    ...getAnishaPhysicianNode(),
+  };
+}
+
 export function getClinicJsonLd() {
   const clinicId = `${siteConfig.url}/#clinic`;
+  const anisha = getAnishaPhysicianNode();
 
   return {
     "@context": "https://schema.org",
@@ -154,14 +235,7 @@ export function getClinicJsonLd() {
         })),
         sameAs: [siteConfig.instagram],
         employee: [
-          {
-            "@type": "Physician",
-            name: siteConfig.doctors.dermatologist.name,
-            jobTitle: siteConfig.doctors.dermatologist.role,
-            image: `${siteConfig.url}${siteConfig.doctors.dermatologist.image}`,
-            medicalSpecialty: "Dermatology",
-            worksFor: { "@id": clinicId },
-          },
+          anisha,
           {
             "@type": "Physician",
             name: siteConfig.doctors.neurologist.name,
@@ -183,6 +257,7 @@ export function getClinicJsonLd() {
           },
         ],
       },
+      anisha,
     ],
   };
 }

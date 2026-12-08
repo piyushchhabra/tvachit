@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s | Tvachit Clinic",
   },
   description:
-    "Tvachit Clinic is a dermatologist for acne treatment, hair fall treatment, pigmentation, laser hair removal, and skin care. In-clinic and remote consultations with Dr. Anisha Sharma.",
+    "Tvachit Clinic is a dermatologist for acne treatment, hair fall treatment, pigmentation, laser hair removal, and skin care. In-clinic and remote consultations with Dr. Anisha Arora.",
   keywords: [
     "dermatologist in vadodara",
     "skin specialist vadodara",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Best Dermatologist in Vadodara | Tvachit Skin & Hair Clinic",
     description:
-      "Acne, hair fall, pigmentation, and skin treatments. In-clinic and remote consultations with Dr. Anisha Sharma at Tvachit Clinic.",
+      "Acne, hair fall, pigmentation, and skin treatments. In-clinic and remote consultations with Dr. Anisha Arora at Tvachit Clinic.",
     url: siteConfig.url,
     siteName: "Tvachit Clinic",
     locale: "en_IN",
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Best Dermatologist in Vadodara | Tvachit Skin & Hair Clinic",
     description:
-      "Acne, hair fall, pigmentation, and skin treatments. In-clinic and remote consultations with Dr. Anisha Sharma.",
+      "Acne, hair fall, pigmentation, and skin treatments. In-clinic and remote consultations with Dr. Anisha Arora.",
     images: [
       {
         url: ogImage.url,
